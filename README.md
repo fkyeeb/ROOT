@@ -1,4 +1,4 @@
-<img src="logo.jpg" alt="Alt text" width="350">
+<img src="logo.jpg" alt="logo" width="350">
 
 - [Overview](#overview)
   - [How to use](#how-to-use)
@@ -18,9 +18,10 @@
   - [3.3 Group orthologous contigs from homolog gene trees](#33-group-orthologous-contigs-from-homolog-gene-trees)
   - [3.4 Stitch contigs and combine with reference sequences](#34-stitch-contigs-and-combine-with-reference-sequences)
   - [3.5 Make consensus species tree](#35-make-consensus-species-tree)
+- [Getting help](#getting-help)
 
 # Overview
-This tree-based command-line workflow, **ROOT (Reference-guided Ortholog Organization of Target-capture contigs)**, prepares multi-copy reference to improve read mapping and separates HybPiper assembled target capture CDS contigs into orthologous groups, based on pre-existing genomic reference dataset. **The pre-existing reference dataset has to be genomic or transcriptomic** to infer gene duplications within your clade of interest. Target capture datasets cannot be used as the reference dataset in this workflow.
+This tree-based command-line workflow, **ROOT (Reference-guided Ortholog Organization of Target-capture contigs)**, prepares multi-copy reference to improve read mapping and separates HybPiper assembled target capture CDS contigs into orthologous groups, based on pre-existing genomic reference dataset. **The pre-existing reference dataset has to be genomic or transcriptomic** to infer gene duplications within your clade of interest. Target capture datasets are not recommended to use as the reference dataset in this workflow.
 
 - **Step 1. Identifying Target Capture Homologous Gene Clusters within the Genomic Reference Dataset (Optional)**
   - This step is optional if you already have the corresponding homolog gene clusters from the reference dataset.
@@ -44,13 +45,13 @@ Some of the steps are optional, depending on the status of your pre-existing gen
 - mafft (step 2.1, 3.2, and 3.5) - [install instructions](https://mafft.cbrc.jp/alignment/software/source.html) or [with bioconda](https://anaconda.org/channels/bioconda/packages/mafft/overview)
 - phyx (step 2.1, 3.2, and 3.5) - [install instructions](https://github.com/FePhyFoFum/phyx)
 - raxml-ng (step 2.1, 3.2, and 3.5) - [install instructions](https://github.com/amkozlov/raxml-ng) or [with bioconda](https://anaconda.org/channels/bioconda/packages/raxml-ng/overview)
-- H2O (step 2.2 and 3.5) - [install instructions](https://github.com/fkyeeb/H2O)
+- H<sub>2</sub>O (step 2.2 and 3.5) - [install instructions](https://github.com/fkyeeb/H2O)
 - ASTRAL (step 3.5) - [install instructions](https://github.com/chaoszhang/ASTER/blob/master/tutorial/astral4.md)
 
 ## Citation
 If you used ROOT in your work, please cite:
 
-- Feng K, Charboneau JLM, Smith SA. Beyond a Single Copy: Accurately Assemble Paralogs in Target Capture Datasets. In review.
+- Feng K, Charboneau JLM, Smith SA. Beyond a single copy: Improved paralogous read mapping and reduced chimeric contig stitching from target-capture datasets. *In review*.
 
 
 Please also cite the publications of the outside softwares that you used in this workflow.
@@ -96,7 +97,7 @@ python sort_blast_result.py <blast_result_file> <genomic_seq2cluster.tsv_locatio
 
 # 2. Identify Paralogous Sequences for Multi-Copy HybPiper Assembly Reference
 
-As ROOT manuscript documented, including sequences from all inferred duplicated clades in HybPiper reference may improve the recovery of paralogous sequences. Thus, here we present a way to retrieve paralogous sequences from the genomic reference dataset for HybPiper reference. 
+As ROOT manuscript demonstrated, including sequences from all inferred duplicated clades in HybPiper reference may improve the recovery of paralogous sequences. Thus, here we present a way to retrieve paralogous sequences from the genomic reference dataset for HybPiper reference. 
 
 - **Input** - genomic homolog gene fasta corresponding to target capture genes in one designated folder
 - **Output** - reference sequences fasta file for HybPiper assembly
@@ -275,3 +276,14 @@ astral4 -i ASTRAL_in.tre -o ASTRAL_out.tre -t <#_of_threads>
 pxrr -t ASTRAL_out.tre -f <outgroup_file> -o ASTRAL_rooted.tre
 ```
 - `<outgroup_file>` - one outgroup sample name per line.
+
+# Getting help
+
+We welcome questions, bug reports, and suggestions.
+
+* **Questions about using ROOT** (how to run a step, choosing a reference dataset, interpreting output): please post in [Discussions → Q&A](https://github.com/fkyeeb/ROOT/discussions/categories/q-a). Your question and its answer may also help other users, so please search existing discussions first.
+* **Bug reports** for ROOT scripts: please open an [Issue](https://github.com/fkyeeb/ROOT/issues). Include:
+  * the step or script and the exact command you ran
+  * the full error message and output if relevant
+  * your operating system, Python version, and versions of the relevant dependencies (e.g., mafft, raxml-ng, HybPiper)
+  * if possible, a small example dataset that reproduces the problem
